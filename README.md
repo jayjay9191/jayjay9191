@@ -46,6 +46,7 @@
 
 - [Tear #412](https://github.com/anomalyco/tear/pull/412)　修复 Bun 在非 ISO 日历转换时误报读取系统时钟的问题。补充跨日期类型的回归测试，验证应用自身读取时间时仍会触发检测。[维护者复核](https://github.com/anomalyco/tear/pull/412#pullrequestreview-6515910541)
 - [NVlabs · nanolize #94](https://github.com/NVlabs/nanolize/pull/94)　改进 Yarn 和 pnpm 环境检查，在检测到 Git 依赖时提示审批要求，列出锁文件中的相关行号，便于定位问题，同时避免在报错中暴露依赖地址。
+- [Lyra #13](https://github.com/luka0x12/Lyra/pull/13)　把训练数据依赖移到实际使用处，修复按文档安装推理依赖后仍无法启动本地聊天的问题。在 Windows 隔离环境里用单层 GPT 验证权重读写、CPU 推理和聊天启动。
 - [OpenUltron · #350](https://github.com/codeWithNitish01/OpenUltron/pull/350)　优化本地推理引擎的连接初始化。vLLM、Ollama 和 NIM 的同步客户端复用默认 TLS 上下文，减少重复加载根证书的开销。选择引擎时仍逐次检查可用性，自定义证书配置单独处理。
 - Luna Translator　[实时字幕 #218](https://github.com/VUILabsAI/Luna-Translator/pull/218) 区分已确认内容和仍可能修订的末尾文字，保留播放高亮。[历史搜索 #222](https://github.com/VUILabsAI/Luna-Translator/pull/222) 修复清空关键词后输入框失焦的问题，支持直接输入下一次查询。
 - [whale_girl · #310](https://github.com/Banan1cee/whale_girl/pull/310)　修复流式响应在分块时重复输出文本、重复累计用量的问题。用四种换行组合验证了 704 个字节切点。
