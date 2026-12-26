@@ -1,6 +1,6 @@
 ![jayjay9191 · GIS, creative coding and web](./terrain.png)
 
-我主要开发基于浏览器的三维建模与数据分析工具，关注几何计算、空间数据质量和算法验证。在这些项目中，我使用 WebAssembly 支持交互式建模，使用 MoonBit 实现遥感分析、音频同步和路径规则比对。
+我主要开发三维建模、空间数据分析和软件测试工具，关注几何计算、数据质量与算法验证。我使用 WebAssembly 实现浏览器端交互式建模，使用 MoonBit 开发遥感分析、音频同步和路径比对工具。
 
 ## 精选作品
 
@@ -10,11 +10,25 @@
 
 [打开建模工作台 ↗](https://jayjay9191.github.io/sculta-studio/) · [阅读中文说明](https://github.com/jayjay9191/sculta-studio/blob/main/README.zh-CN.md)
 
+### [Chunkglass](https://github.com/jayjay9191/chunkglass)　流式响应解析测试工具
+
+同一段响应，分两次接收时为什么会多出一条消息？在浏览器中拖动字节切点，逐项对比 Server-Sent Events（SSE）的解析结果。支持导出复现文件，也可在 Node.js 中接入自己的解析器运行回归测试。
+
+[打开交互演示 ↗](https://jayjay9191.github.io/chunkglass/) · [查看真实故障与验证结果](https://github.com/jayjay9191/chunkglass/blob/main/README.zh-CN.md#一个真实的-sse-回归案例)
+
 ### [格证 · GridProof](https://github.com/jayjay9191/ge-zheng-moonbit)　遥感变化质检
 
 针对 Landsat 影像的跨期对比，检查网格对齐情况，排除云、阴影等干扰后计算植被指数（NDVI）变化面积。四个样区的结果均通过 Python 和 ArcGIS Pro 交叉核验。
 
 [看演示动图](https://github.com/jayjay9191/ge-zheng-moonbit/blob/main/docs/demo/gridproof-preview.gif) · [查看肥东样区的核验记录](https://github.com/jayjay9191/ge-zheng-moonbit/blob/main/docs/feidong-arcgis.json)
+
+## 开源贡献
+
+以下改动均已合并到上游仓库。
+
+- [whale_girl · #310](https://github.com/Banan1cee/whale_girl/pull/310)　修复流式响应在分块时重复输出文本、重复累计用量的问题。用四种换行组合验证了 704 个字节切点。
+- [Google Trends for Agent · #94](https://github.com/meka-im/google-trends-for-agent/pull/94)　补充 Node.js MCP SDK 接入示例，在 Windows 上验证本地与 Apify 两种模式下的工具发现流程。
+- [ANOLISA · #10357](https://github.com/agentic-os-org/ANOLISA/pull/10357)　修复 SkillFS 会话用量按日期统计时的时区偏差，并正确处理数值为零的 Unix 时间戳。
 
 ## 其他项目
 
