@@ -12,9 +12,9 @@
 
 ### [Chunkglass](https://github.com/jayjay9191/chunkglass)　流式响应解析测试工具
 
-同一段响应，分两次接收时为什么会多出一条消息？在浏览器中拖动字节切点，逐项对比 Server-Sent Events（SSE）的解析结果。支持导出复现文件，也可在 Node.js 中接入自己的解析器运行回归测试。
+同一段响应，分两次接收时为什么会多出一条消息？在浏览器中拖动字节切点，逐项对比 Server-Sent Events（SSE）的解析结果。将出错的切点导出为 JSON，在 Node.js 中接入自己的解析器，重放同一条输入来验证修复。
 
-[打开交互演示 ↗](https://jayjay9191.github.io/chunkglass/) · [查看真实故障与验证结果](https://github.com/jayjay9191/chunkglass/blob/main/README.zh-CN.md#一个真实的-sse-回归案例)
+[打开交互演示 ↗](https://jayjay9191.github.io/chunkglass/) · [下载离线版](https://github.com/jayjay9191/chunkglass/releases/latest) · [查看真实故障与验证结果](https://github.com/jayjay9191/chunkglass/blob/main/README.zh-CN.md#一个真实的-sse-回归案例)
 
 ### [格证 · GridProof](https://github.com/jayjay9191/ge-zheng-moonbit)　遥感变化质检
 
@@ -26,6 +26,7 @@
 
 以下改动均已合并到上游仓库。
 
+- [Luna Translator · #218](https://github.com/VUILabsAI/Luna-Translator/pull/218)　在网页版单人同传中，区分已确认的字幕和仍可能修订的末尾文字。处理了重复片段和中英文分词边界，保留原有播放高亮。
 - [whale_girl · #310](https://github.com/Banan1cee/whale_girl/pull/310)　修复流式响应在分块时重复输出文本、重复累计用量的问题。用四种换行组合验证了 704 个字节切点。
 - [Google Trends for Agent · #94](https://github.com/meka-im/google-trends-for-agent/pull/94)　补充 Node.js MCP SDK 接入示例，在 Windows 上验证本地与 Apify 两种模式下的工具发现流程。
 - [ANOLISA · #10357](https://github.com/agentic-os-org/ANOLISA/pull/10357)　修复 SkillFS 会话用量按日期统计时的时区偏差，并正确处理数值为零的 Unix 时间戳。
