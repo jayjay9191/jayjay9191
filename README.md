@@ -12,7 +12,7 @@
 
 ### [Chunkglass](https://github.com/jayjay9191/chunkglass)　流式响应解析测试工具
 
-记录 Server-Sent Events（SSE）客户端收到的字节和分块边界，定位漏收、重复处理和乱码。可在浏览器中保留原始字节、精简分块，再用 Node.js 对实际解析器做回归测试。
+记录 Server-Sent Events（SSE）客户端收到的字节和分块边界，定位漏收、重复处理和乱码。在浏览器中精简分块，用 Node.js 的 [`--pairs`](https://github.com/jayjay9191/chunkglass/blob/main/README.zh-CN.md#自动找出会丢消息的三次读取方式) 自动查找三次读取时会丢消息的切点。
 
 [将七次读取精简为两次 ↗](https://jayjay9191.github.io/chunkglass/?case=recorded) · [复现漏收](https://jayjay9191.github.io/chunkglass/?case=repeat) · [下载离线版](https://github.com/jayjay9191/chunkglass/releases/latest) · [实测案例 · 为什么 6 个 token 被记成 18 个？](https://jayjay9191.github.io/chunkglass/case/zh.html)
 
@@ -22,20 +22,29 @@
 
 [看演示动图](https://github.com/jayjay9191/ge-zheng-moonbit/blob/main/docs/demo/gridproof-preview.gif) · [查看肥东样区的核验记录](https://github.com/jayjay9191/ge-zheng-moonbit/blob/main/docs/feidong-arcgis.json)
 
+## GIS 案例
+
+### [逐县取整，为什么会少画 215 个点？](./case-studies/dot-density/)
+
+用美国 2020 年人口普查的 3,143 个县及同级单位比较三种点密度图绘制方法。每点代表 5 万人时，全图平衡把全国点数从 6,414 补到目标 6,629，县级平均绝对误差也增加了 251 人。案例提供五档比例和分州对照，附 [Mapshaper 代码提案](https://github.com/mbloch/mapshaper/pull/734)。
+
+[查看实验与地图 ↗](./case-studies/dot-density/) · [单页 PDF](./case-studies/dot-density/mapshaper-2020.pdf)
+
 ## 开源贡献
 
 以下改动均已合并到上游仓库。
 
 | 项目 | 改进与验证 |
 | :--- | :--- |
-| [Tear #413](https://github.com/anomalyco/tear/pull/413) | 修复导出本地测试时重复响应头被覆盖的问题。按接收顺序保留多条 `Set-Cookie`，避免生成重复的 TypeScript 属性。[维护者复核](https://github.com/anomalyco/tear/pull/413#pullrequestreview-6516157962) |
-| [Tear #412](https://github.com/anomalyco/tear/pull/412) | 修复 Bun 在非 ISO 日历转换时误报读取系统时钟的问题。补充跨日期类型的回归测试，验证应用自身读取时间时仍会触发检测。[维护者复核](https://github.com/anomalyco/tear/pull/412#pullrequestreview-6515910541) |
+| [Tear #414](https://github.com/anomalyco/tear/pull/414) · [#413](https://github.com/anomalyco/tear/pull/413) | 修复本地测试导出时 JSON 重新序列化和重复响应头丢失的问题。[维护者在 Linux 上复验](https://github.com/anomalyco/tear/pull/414#pullrequestreview-6516716453)，92 个边界样例的响应正文和内容类型均与原始记录一致。 |
+| [Homelab Diagram #72](https://github.com/Goblinmine/homelab-diagram/pull/72) | 为打开和粘贴项目失败的场景补充错误对话框，保留当前图和撤销记录。用浏览器复核四种语言，验证旧版文件兼容性。 |
 | [OpenTV #902](https://github.com/nexu-io/opentv/pull/902) | 修复鼠标离开窗口时画布连接手柄无法复位的问题。通过浏览器端到端测试覆盖两侧连接点和移出视口的操作。 |
 | [Codex Prism #23](https://github.com/XiGuaOhh/codex-prism/pull/23) | 修复调整壁纸参数时画廊滚动位置跳动的问题。维护者验证连续调整五个滑杆后仍可停留在原位置，修复随 [v0.4.7](https://github.com/XiGuaOhh/codex-prism/releases/tag/v0.4.7) 发布。 |
 
 <details>
 <summary>更多已合并贡献 · 开发工具、推理服务与流式处理</summary>
 
+- [Tear #412](https://github.com/anomalyco/tear/pull/412)　修复 Bun 在非 ISO 日历转换时误报读取系统时钟的问题。补充跨日期类型的回归测试，验证应用自身读取时间时仍会触发检测。[维护者复核](https://github.com/anomalyco/tear/pull/412#pullrequestreview-6515910541)
 - [NVlabs · nanolize #94](https://github.com/NVlabs/nanolize/pull/94)　改进 Yarn 和 pnpm 环境检查，在检测到 Git 依赖时提示审批要求，列出锁文件中的相关行号，便于定位问题，同时避免在报错中暴露依赖地址。
 - [OpenUltron · #350](https://github.com/codeWithNitish01/OpenUltron/pull/350)　优化本地推理引擎的连接初始化。vLLM、Ollama 和 NIM 的同步客户端复用默认 TLS 上下文，减少重复加载根证书的开销。选择引擎时仍逐次检查可用性，自定义证书配置单独处理。
 - Luna Translator　[实时字幕 #218](https://github.com/VUILabsAI/Luna-Translator/pull/218) 区分已确认内容和仍可能修订的末尾文字，保留播放高亮。[历史搜索 #222](https://github.com/VUILabsAI/Luna-Translator/pull/222) 修复清空关键词后输入框失焦的问题，支持直接输入下一次查询。
