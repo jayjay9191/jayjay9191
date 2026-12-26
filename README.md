@@ -14,7 +14,7 @@
 
 记录 Server-Sent Events（SSE）客户端收到的字节和分块边界，定位漏收、重复处理和乱码。可在浏览器中保留原始字节、精简分块，再用 Node.js 对实际解析器做回归测试。
 
-[将七次读取精简为两次 ↗](https://jayjay9191.github.io/chunkglass/?case=recorded) · [复现漏收](https://jayjay9191.github.io/chunkglass/?case=repeat) · [下载离线版](https://github.com/jayjay9191/chunkglass/releases/latest) · [查看真实故障与验证结果](https://github.com/jayjay9191/chunkglass/blob/main/README.zh-CN.md#一个真实的-sse-回归案例)
+[将七次读取精简为两次 ↗](https://jayjay9191.github.io/chunkglass/?case=recorded) · [复现漏收](https://jayjay9191.github.io/chunkglass/?case=repeat) · [下载离线版](https://github.com/jayjay9191/chunkglass/releases/latest) · [实测案例 · 为什么 6 个 token 被记成 18 个？](https://jayjay9191.github.io/chunkglass/case/zh.html)
 
 ### [格证 · GridProof](https://github.com/jayjay9191/ge-zheng-moonbit)　遥感变化质检
 
@@ -28,6 +28,7 @@
 
 | 项目 | 改进与验证 |
 | :--- | :--- |
+| [Tear #413](https://github.com/anomalyco/tear/pull/413) | 修复导出本地测试时重复响应头被覆盖的问题。按接收顺序保留多条 `Set-Cookie`，避免生成重复的 TypeScript 属性。[维护者复核](https://github.com/anomalyco/tear/pull/413#pullrequestreview-6516157962) |
 | [Tear #412](https://github.com/anomalyco/tear/pull/412) | 修复 Bun 在非 ISO 日历转换时误报读取系统时钟的问题。补充跨日期类型的回归测试，验证应用自身读取时间时仍会触发检测。[维护者复核](https://github.com/anomalyco/tear/pull/412#pullrequestreview-6515910541) |
 | [OpenTV #902](https://github.com/nexu-io/opentv/pull/902) | 修复鼠标离开窗口时画布连接手柄无法复位的问题。通过浏览器端到端测试覆盖两侧连接点和移出视口的操作。 |
 | [Codex Prism #23](https://github.com/XiGuaOhh/codex-prism/pull/23) | 修复调整壁纸参数时画廊滚动位置跳动的问题。维护者验证连续调整五个滑杆后仍可停留在原位置，修复随 [v0.4.7](https://github.com/XiGuaOhh/codex-prism/releases/tag/v0.4.7) 发布。 |
