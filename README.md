@@ -12,9 +12,9 @@
 
 ### [Chunkglass](https://github.com/jayjay9191/chunkglass)　流式响应解析测试工具
 
-同一段响应，分两次接收时为什么会多出一条消息？在浏览器中拖动字节切点，逐项对比 Server-Sent Events（SSE）的解析结果。将出错的切点导出为 JSON，在 Node.js 中接入自己的解析器，重放同一条输入来验证修复。
+用于排查 Server-Sent Events（SSE）客户端漏收或重复处理消息的问题。记录解析器每次读到的字节，在浏览器中逐块对比事件序列，或将同一份记录交给 Node.js 中的解析器做回归测试。
 
-[打开交互演示 ↗](https://jayjay9191.github.io/chunkglass/) · [下载离线版](https://github.com/jayjay9191/chunkglass/releases/latest) · [查看真实故障与验证结果](https://github.com/jayjay9191/chunkglass/blob/main/README.zh-CN.md#一个真实的-sse-回归案例)
+[查看三次读取漏掉一条消息的示例 ↗](https://jayjay9191.github.io/chunkglass/?case=repeat) · [下载离线版](https://github.com/jayjay9191/chunkglass/releases/latest) · [查看真实故障与验证结果](https://github.com/jayjay9191/chunkglass/blob/main/README.zh-CN.md#一个真实的-sse-回归案例)
 
 ### [格证 · GridProof](https://github.com/jayjay9191/ge-zheng-moonbit)　遥感变化质检
 
