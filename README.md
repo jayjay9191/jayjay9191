@@ -26,7 +26,8 @@
 
 以下改动均已合并到上游仓库。
 
-- [Luna Translator · #218](https://github.com/VUILabsAI/Luna-Translator/pull/218)　在网页版单人同传中，区分已确认的字幕和仍可能修订的末尾文字。处理了重复片段和中英文分词边界，保留原有播放高亮。
+- [NVlabs · nanolize #94](https://github.com/NVlabs/nanolize/pull/94)　改进 Yarn 和 pnpm 环境检查，在检测到 Git 依赖时提示审批要求，列出锁文件中的相关行号，便于定位问题，同时避免在报错中暴露依赖地址。
+- Luna Translator　[实时字幕 #218](https://github.com/VUILabsAI/Luna-Translator/pull/218) 区分已确认内容和仍可能修订的末尾文字，保留播放高亮。[历史搜索 #222](https://github.com/VUILabsAI/Luna-Translator/pull/222) 修复清空关键词后输入框失焦的问题，支持直接输入下一次查询。
 - [whale_girl · #310](https://github.com/Banan1cee/whale_girl/pull/310)　修复流式响应在分块时重复输出文本、重复累计用量的问题。用四种换行组合验证了 704 个字节切点。
 - [Google Trends for Agent · #94](https://github.com/meka-im/google-trends-for-agent/pull/94)　补充 Node.js MCP SDK 接入示例，在 Windows 上验证本地与 Apify 两种模式下的工具发现流程。
 - [ANOLISA · #10357](https://github.com/agentic-os-org/ANOLISA/pull/10357)　修复 SkillFS 会话用量按日期统计时的时区偏差，并正确处理数值为零的 Unix 时间戳。
